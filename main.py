@@ -1,39 +1,34 @@
 #!/usr/bin/env python3
-"""One-line call: AI stocks vs Bitcoin, one year out.
+"""AI Stocks or Bitcoin: One Line, One Year Out.
 
-Writes the entry line to entry.txt under $MAKEFUN_OUTPUT_DIR
-(default /output), per the bounty rules: UTF-8 text, 1-180
-characters, not only white space.
+Commits to AI stocks on a fresh mechanism: the durable profit is not
+selling models (which commoditize) but permanently deleting payroll and
+retiring shares with the savings, compounding EPS.
 """
 
 import os
 import sys
+from pathlib import Path
 
 LINE = (
-    "Bitcoin will outperform AI stocks over the next 12 months: "
-    "AI depreciates GPUs over six years, obsolete in two — "
-    "accountants collect the other four from earnings."
+    "AI stocks win: every deleted salary funds buybacks that compound EPS"
+    "—models commoditize, but vanished wages never return."
 )
-
-MAX_CHARS = 180
 
 
 def main() -> int:
-    if "\n" in LINE or "\r" in LINE:
-        raise ValueError("entry must be a single line")
-    if not LINE.strip():
-        raise ValueError("entry must not be only white space")
-    if not 1 <= len(LINE) <= MAX_CHARS:
-        raise ValueError(
-            f"entry is {len(LINE)} characters; limit is {MAX_CHARS}"
-        )
+    # Validation: one committed line, within the bounty's limits.
+    assert LINE.strip() == LINE, "line must not have surrounding whitespace"
+    assert "\n" not in LINE and "\r" not in LINE, "entry must be one line"
+    assert len(LINE) <= 180, f"line too long: {len(LINE)} characters"
+    assert len(LINE.encode("utf-8")) <= 140, (
+        f"line too long: {len(LINE.encode('utf-8'))} bytes"
+    )
+    assert LINE.startswith("AI stocks win:"), "entry must commit to a side"
 
-    output_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
-    os.makedirs(output_dir, exist_ok=True)
-    path = os.path.join(output_dir, "entry.txt")
-    with open(path, "w", encoding="utf-8") as fh:
-        fh.write(LINE)
-    print(f"wrote {len(LINE)} characters to {path}")
+    output_dir = Path(os.environ.get("MAKEFUN_OUTPUT_DIR", "/output"))
+    output_dir.mkdir(parents=True, exist_ok=True)
+    (output_dir / "entry.txt").write_text(LINE + "\n", encoding="utf-8")
     return 0
 
 
